@@ -11,12 +11,12 @@ with open(path.join(here, 'README.rst'), encoding='utf-8') as f:
     long_description = f.read()
 
 setup(name='furigana', 
-	version='0.0.8',
+	version='0.5',
 	description='Convert Japanese Kanji to Kanji attached with Hiragana. For example, 「澱んだ街角」→「澱(よど)んだ街角(まちかど)」',
 	long_description = long_description,
-	author='Miki.Liu',
-	author_email='mikimotoh@gmail.com',
-	url='https://github.com/MikimotoH/furigana',
+	author='Didier Marin',
+	author_email='itsupera@gmail.com',
+	url='https://github.com/itsupera/furigana',
 	packages=['furigana'],
 	classifiers=[
 	    # How mature is this project? Common values are

@@ -180,3 +180,27 @@ class TestExcludeWords:
         assert "私" in result
         assert "学生" in result
         assert "<ruby>" not in result
+
+    def test_exclude_word_with_okurigana(self):
+        """Words with okurigana (hiragana endings) should be excluded using the full MeCab token"""
+        # 少し splits into 少 (kanji) + し (okurigana), but MeCab token is 少し
+        result = create_furigana_html("少し休む", exclude_words={"少し"})
+        assert "少し" in result
+        assert "<ruby>少" not in result
+        # 休む should still have furigana
+        assert "<ruby>休<rt>やす</rt></ruby>" in result
+
+    def test_exclude_verb_with_okurigana(self):
+        """Verbs with okurigana should be excluded using the full MeCab token"""
+        # 食べる has MeCab token 食べる
+        result = create_furigana_html("食べる", exclude_words={"食べる"})
+        assert result == "食べる"
+
+    def test_exclude_adjective_with_okurigana(self):
+        """Adjectives with okurigana should be excluded using the full MeCab token"""
+        # 明るい has MeCab token 明るい
+        result = create_furigana_html("明るい部屋", exclude_words={"明るい"})
+        assert "明るい" in result
+        assert "<ruby>明" not in result
+        # 部屋 should still have furigana
+        assert "<ruby>部屋<rt>へや</rt></ruby>" in result

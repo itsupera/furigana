@@ -120,13 +120,19 @@ def hiragana_matches_text_char(hiragana, text_char):
     )
 
 
-def split_furigana(text, preserve_spaces=True):
+def split_furigana(text, preserve_spaces=True, exclude_words: Optional[Set[str]] = None):
     """ MeCab has a problem if used inside a generator ( use yield instead of return  )
     The error message is:
     ```
     SystemError: <built-in function delete_Tagger> returned a result with an error set
     ```
     It seems like MeCab has bug in releasing resource
+
+    Args:
+        text: Japanese text to split into furigana pairs.
+        preserve_spaces: Whether to preserve whitespace in the output.
+        exclude_words: Optional set of words to exclude from furigana annotation.
+                      Full MeCab tokens matching these words will not receive furigana.
     """
     mecab.parse('') # 空でパースする必要がある
     node = mecab.parseToNode(text)
@@ -140,9 +146,16 @@ def split_furigana(text, preserve_spaces=True):
             if spaces:
                 ret.append(Text(spaces, None))
 
-        texts = parse_node(node)
-        if texts:
-            ret.extend(texts)
+        # Check if the full MeCab token is in the exclude list
+        origin = node.surface
+        if exclude_words and origin in exclude_words:
+            # Return the word without furigana
+            if origin:
+                ret.append(Text(origin, None))
+        else:
+            texts = parse_node(node)
+            if texts:
+                ret.extend(texts)
 
         node = node.next
 
@@ -188,8 +201,8 @@ def create_furigana_html(text, exclude_words: Optional[Set[str]] = None):
         HTML string with ruby annotations for kanji words.
     """
     string = ""
-    for pair in split_furigana(text):
-        if pair.furigana and (exclude_words is None or pair.text not in exclude_words):
+    for pair in split_furigana(text, exclude_words=exclude_words):
+        if pair.furigana:
             string += "<ruby>%s<rt>%s</rt></ruby>" % (xmlescape(pair.text), xmlescape(pair.furigana))
         else:
             string += xmlescape(pair.text)
