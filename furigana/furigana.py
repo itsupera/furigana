@@ -4,6 +4,7 @@ import logging
 import sys
 import unicodedata
 from collections import namedtuple
+from typing import Optional, Set
 from xml.sax.saxutils import escape
 
 import MeCab
@@ -174,14 +175,25 @@ def parse_node(node):
         return []
 
 
-def create_furigana_html(text):
+def create_furigana_html(text, exclude_words: Optional[Set[str]] = None):
+    """
+    Generate furigana HTML for the given text.
+
+    Args:
+        text: Japanese text to annotate with furigana.
+        exclude_words: Optional set of words to exclude from furigana annotation.
+                      Words in this set will not receive ruby tags.
+
+    Returns:
+        HTML string with ruby annotations for kanji words.
+    """
     string = ""
     for pair in split_furigana(text):
-        if pair.furigana:
+        if pair.furigana and (exclude_words is None or pair.text not in exclude_words):
             string += "<ruby>%s<rt>%s</rt></ruby>" % (xmlescape(pair.text), xmlescape(pair.furigana))
         else:
             string += xmlescape(pair.text)
-    return(string)
+    return string
 
 
 def xmlescape(data):

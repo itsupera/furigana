@@ -1,6 +1,6 @@
 import pytest
 
-from furigana.furigana import split_furigana, split_okurigana, Text
+from furigana.furigana import split_furigana, split_okurigana, create_furigana_html, Text
 
 
 @pytest.mark.parametrize(["text", "expected_split"], [
@@ -131,3 +131,52 @@ def test_split_furigana(text, expected_split):
 ])
 def test_split_okurigana(text, hiragana, expected_split):
     assert split_okurigana(text, hiragana) == expected_split
+
+
+class TestExcludeWords:
+    """Tests for the exclude_words parameter in create_furigana_html()"""
+
+    def test_exclude_single_word(self):
+        """Excluded word should not have furigana"""
+        result = create_furigana_html("私は学生です", exclude_words={"私"})
+        assert "私" in result
+        assert "<ruby>私" not in result
+        assert "<ruby>学生<rt>がくせい</rt></ruby>" in result
+
+    def test_exclude_multiple_words(self):
+        """Multiple excluded words should not have furigana"""
+        result = create_furigana_html("私は日本の学生です", exclude_words={"私", "日本"})
+        assert "<ruby>私" not in result
+        assert "<ruby>日本" not in result
+        assert "<ruby>学生<rt>がくせい</rt></ruby>" in result
+
+    def test_exclude_empty_set(self):
+        """Empty exclusion set should not affect output"""
+        result_with_empty = create_furigana_html("私は学生です", exclude_words=set())
+        result_without = create_furigana_html("私は学生です")
+        assert result_with_empty == result_without
+
+    def test_exclude_none(self):
+        """None exclusion set should not affect output"""
+        result = create_furigana_html("私は学生です", exclude_words=None)
+        assert "<ruby>私<rt>わたし</rt></ruby>" in result
+
+    def test_exclude_word_not_in_text(self):
+        """Excluding a word not in text should not cause issues"""
+        result = create_furigana_html("私は学生です", exclude_words={"先生"})
+        assert "<ruby>私<rt>わたし</rt></ruby>" in result
+        assert "<ruby>学生<rt>がくせい</rt></ruby>" in result
+
+    def test_exclude_compound_word(self):
+        """Compound words should be excluded as a unit"""
+        result = create_furigana_html("東京は日本の首都です", exclude_words={"東京", "日本"})
+        assert "<ruby>東京" not in result
+        assert "<ruby>日本" not in result
+        assert "<ruby>首都<rt>しゅと</rt></ruby>" in result
+
+    def test_exclude_preserves_text(self):
+        """Excluded words should still appear in output, just without ruby tags"""
+        result = create_furigana_html("私は学生です", exclude_words={"私", "学生"})
+        assert "私" in result
+        assert "学生" in result
+        assert "<ruby>" not in result
