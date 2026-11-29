@@ -82,6 +82,21 @@ $ python3 furigana/furigana.py --backend sudachi '澱んだ街角で僕らは出
 $ python3 furigana/furigana.py --backend sudachi --split-mode A '選挙管理委員会'
 ```
 
+## Docker
+
+The `Dockerfile` provides a build target for each backend (`sudachi` and `mecab`, with `mecab` as the default target):
+
+```bash
+# SudachiPy image (lightweight, no system MeCab/NEologd build)
+docker build --target sudachi -t furigana:sudachi .
+docker run --rm furigana:sudachi '澱んだ街角で僕らは出会った'
+docker run --rm furigana:sudachi --split-mode A '選挙管理委員会'
+
+# MeCab + mecab-ipadic-neologd image (default target)
+docker build --target mecab -t furigana:mecab .
+docker run --rm furigana:mecab '澱んだ街角で僕らは出会った'
+```
+
 # Dependency
 See https://pypi.python.org/pypi/mecab-python3/0.7 <br/>
 run below commands on ubuntu 
