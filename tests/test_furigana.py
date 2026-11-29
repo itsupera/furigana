@@ -24,6 +24,15 @@ def backend(request):
         Text(text='ヶ', furigana=None),
         Text(text='月', furigana='げつ'),
     ]),
+    ("一ヶ月", [
+        Text(text='一', furigana='いち'),
+        Text(text='ヶ', furigana=None),
+        Text(text='月', furigana='げつ'),
+    ]),
+    ("一個", [
+        Text(text='一', furigana='いち'),
+        Text(text='個', furigana='こ'),
+    ]),
     ("Spaces won't be forgotten", [
         Text(text='Spaces', furigana=None),
         Text(text=' ', furigana=None),

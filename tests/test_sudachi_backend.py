@@ -48,6 +48,13 @@ class TestSudachiBackend:
             Text(text="っ", furigana=None),
             Text(text="た", furigana=None),
         ]),
+        ("三百二十五", [
+            Text(text="三百二十五", furigana="さんひゃくにじゅうご"),
+        ]),
+        ("二千二十六年", [
+            Text(text="二千二十六", furigana="にせんにじゅうろく"),
+            Text(text="年", furigana="ねん"),
+        ]),
     ])
     def test_split_furigana_sudachi_specific(self, text, expected_split):
         assert split_furigana(text, backend="sudachi") == expected_split

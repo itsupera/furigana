@@ -145,7 +145,9 @@ class SudachiBackend(TokenizerBackend):
                     tokens.append(Token(surface, None))
                 continue
 
-            reading = None if morpheme.is_oov() else (morpheme.reading_form() or None)
+            reading = morpheme.reading_form() or None
+            if morpheme.is_oov() and reading == surface:
+                reading = None
             tokens.append(Token(surface, reading))
 
         return tokens
