@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import logging
 from abc import ABC, abstractmethod
 from collections import namedtuple
-import logging
 from typing import Dict, List, Literal, Optional, Union
 
 logger = logging.getLogger(__name__)
@@ -102,7 +102,8 @@ class SudachiBackend(TokenizerBackend):
     def _get_tokenizer(self):
         if self._tokenizer is None:
             try:
-                from sudachipy import dictionary, tokenizer as sudachi_tokenizer
+                from sudachipy import dictionary
+                from sudachipy import tokenizer as sudachi_tokenizer
             except ImportError as exc:
                 raise ImportError(
                     "sudachipy is required for the Sudachi backend. "

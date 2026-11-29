@@ -51,7 +51,9 @@ class TestBackends:
         assert sudachi_a is sudachi_b
 
     def test_custom_backend_instance(self):
-        dummy = _DummyBackend([Token("食べる", "タベル"), Token(" ", None), Token("東京", "トウキョウ")])
+        dummy = _DummyBackend(
+            [Token("食べる", "タベル"), Token(" ", None), Token("東京", "トウキョウ")]
+        )
         assert split_furigana("食べる 東京", backend=dummy) == [
             Text(text="食", furigana="た"),
             Text(text="べる", furigana=None),

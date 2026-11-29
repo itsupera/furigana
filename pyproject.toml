@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "furigana"
+version = "0.6"
+description = "Convert Japanese Kanji to Kanji attached with Hiragana. For example, 「澱んだ街角」→「澱(よど)んだ街角(まちかど)」"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Didier Marin", email = "itsupera@gmail.com" },
+]
+keywords = ["Japanese Language Processing", "furigana", "mecab", "sudachi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "mecab-python3>=1.0.5",
+    "jaconv==0.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/itsupera/furigana"
+
+[project.optional-dependencies]
+sudachi = [
+    "sudachipy>=0.6.0",
+    "sudachidict_core",
+]
+sudachi-small = [
+    "sudachipy>=0.6.0",
+    "sudachidict_small",
+]
+sudachi-full = [
+    "sudachipy>=0.6.0",
+    "sudachidict_full",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["furigana*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

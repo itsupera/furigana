@@ -7,7 +7,7 @@ WORKDIR /workdir
 # Lightweight SudachiPy backend image (no system MeCab/NEologd required)
 FROM base AS sudachi
 
-COPY README.rst setup.cfg setup.py ./
+COPY README.md pyproject.toml ./
 # Optimization to install dependencies before copying the source
 RUN mkdir furigana && touch furigana/__init__.py && \
   pip3 install --no-cache-dir -e ".[sudachi]"
@@ -41,7 +41,7 @@ RUN git clone --depth 1 https://github.com/neologd/mecab-ipadic-neologd.git && \
 RUN cp /etc/mecabrc /usr/local/etc/mecabrc && \
   sed -i "s'^dicdir.*'dicdir = /usr/lib/x86_64-linux-gnu/mecab/dic/mecab-ipadic-neologd'g" /usr/local/etc/mecabrc
 
-COPY README.rst setup.cfg setup.py ./
+COPY README.md pyproject.toml ./
 # Little optimization in order to install our dependencies before copying the source
 RUN mkdir furigana && touch furigana/__init__.py && \
   pip3 install --no-cache-dir -e .
