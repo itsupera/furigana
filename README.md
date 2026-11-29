@@ -47,6 +47,41 @@ print_html('お茶にお煎餅、よく合いますね')
 $ python3 furigana/furigana.py '活版印刷の流れを汲む出版作業では'
 ```
 
+### Backends
+
+By default, `furigana` uses **MeCab**. You can also use **SudachiPy** (pure-pip install, no system `libmecab` setup required):
+
+```bash
+pip install '.[sudachi]'
+# Or choose another SudachiDict size:
+# pip install '.[sudachi-small]'
+# pip install '.[sudachi-full]'
+```
+
+Pass `backend="sudachi"` to any helper function, or pass a configured `SudachiBackend` instance:
+
+```python
+from furigana.furigana import (
+    SudachiBackend,
+    create_furigana_html,
+    split_furigana,
+)
+
+split_furigana('澱んだ街角で僕らは出会った', backend='sudachi')
+create_furigana_html('私は学生です', exclude_words={'私'}, backend='sudachi')
+
+# Customize Sudachi dictionary type ("small", "core", "full") and split mode ("A", "B", "C")
+backend = SudachiBackend(dict_type='core', split_mode='A')
+create_furigana_html('選挙管理委員会', backend=backend)
+```
+
+From the command line:
+
+```bash
+$ python3 furigana/furigana.py --backend sudachi '澱んだ街角で僕らは出会った'
+$ python3 furigana/furigana.py --backend sudachi --split-mode A '選挙管理委員会'
+```
+
 # Dependency
 See https://pypi.python.org/pypi/mecab-python3/0.7 <br/>
 run below commands on ubuntu 
@@ -62,5 +97,5 @@ Please use Ubuntu's original python3, not to use with Anaconda Python3
 Some unit tests are provided:
 ```
 sudo -H pip3 install pytest
-python3 -m pytest -s tests/test_furigana.py
+python3 -m pytest -s tests/
 ```
