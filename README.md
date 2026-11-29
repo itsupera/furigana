@@ -114,3 +114,6 @@ Some unit tests are provided:
 sudo -H pip3 install pytest
 python3 -m pytest -s tests/
 ```
+
+## Credits
+Originally forked from [MikimotoH/furigana](https://github.com/MikimotoH/furigana), with earlier contributions from [SteveClement/furigana](https://github.com/SteveClement/furigana), Constantin (`mymro`), and Ahmad 'AYA' Sanusi (`yuriko-aya`).
