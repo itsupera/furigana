@@ -1,5 +1,6 @@
 *.sw?
 __pycache__
 furigana.egg-info/
+build/
 venv
 .idea
